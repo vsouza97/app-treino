@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Treino</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#262d36;--ink:#e6edf3;--mute:#8b949e;--acc:#c6f135;--acc2:#2dd4bf;--bad:#f87171}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;
+ padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 150px)}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding:16px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button{font:inherit;color:inherit;background:var(--line);border:0;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:#111;font-weight:700}
+.ghost{background:none;color:var(--acc2)}
+.danger{background:none;color:var(--bad)}
+.icon{width:44px;padding:0;font-size:20px}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1}
+.mute{color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{background:var(--line);border-radius:6px;padding:2px 8px;font-size:13px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.gif{width:100%;max-width:280px;aspect-ratio:1;display:block;margin:0 auto;background:#fff;border-radius:12px;object-fit:contain}
+.thumb{width:56px;height:56px;border-radius:8px;background:#fff;object-fit:contain;flex:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc2)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:4px 2px;text-align:center}th{font-size:12px;color:var(--mute);font-weight:500}
+.step{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.step button{background:none;width:36px;padding:0;min-height:40px}
+.step input{border:0;text-align:center;padding:0;min-height:40px;background:none}
+.chk{width:40px;height:40px;border-radius:50%;border:2px solid var(--mute);background:none;min-height:0;padding:0}
+.chk.on{background:var(--acc);border-color:var(--acc);color:#111}
+tr.done input{color:var(--mute)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;min-height:36px;font-size:14px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.rest{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--acc2);color:#111;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:700;z-index:7}
+.credit{text-align:center;font-size:13px;color:var(--mute);margin:24px 0}.credit a{color:var(--acc2)}
+.big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(92vw,520px);padding:16px}
+dialog::backdrop{background:#000a}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><button class="icon ghost" id="back" hidden aria-label="Voltar">‹</button><h1 id="title">Treino</h1><span id="hdr"></span></header>
+<main id="app"></main>
+<div id="rest" class="rest" hidden></div>
+<div id="foot" class="foot" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
